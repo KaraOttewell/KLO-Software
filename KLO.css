@@ -85,6 +85,17 @@ h3 {
     margin-bottom: 4px;
 }
 
+/* A badge can also be a link: the "Microsoft Store" badge on each app page
+   links to that app's Store web page. It should still look like a badge, so
+   no underline until hovered (the hover underline is the hint that it can be
+   clicked). The text colour must also stay white after a visit; ordinary
+   a:visited rules would otherwise turn it purple. Each theme section below
+   repeats the "a.badge:visited" selector next to its ".badge" rule, because
+   the theme a:visited rules are more specific than anything here. */
+a.badge,
+a.badge:visited     { color: white; text-decoration: none; }
+a.badge:hover       { text-decoration: underline; }
+
 .back-link {
     font-size: 9pt;
     margin-bottom: 1.5em;
@@ -363,7 +374,8 @@ body.theme-light .big-title         { color: #0F4761; }
 body.theme-light a                  { color: #467886; }
 body.theme-light a:visited          { color: #96607D; }
 body.theme-light hr                 { border-top: 1px solid #ccc; }
-body.theme-light .badge             { background: #0F4761; color: white; }
+body.theme-light .badge,
+body.theme-light a.badge:visited    { background: #0F4761; color: white; }
 body.theme-light .subtitle          { color: #467886; }
 
 body.theme-light .download-box,
@@ -410,7 +422,8 @@ body.theme-dark .big-title          { color: #9cc9ff; }
 body.theme-dark a                   { color: #79c0ff; }
 body.theme-dark a:visited           { color: #c58cff; }
 body.theme-dark hr                  { border-top: 1px solid #30363d; }
-body.theme-dark .badge              { background: #1f6feb; color: white; }
+body.theme-dark .badge,
+body.theme-dark a.badge:visited     { background: #1f6feb; color: white; }
 body.theme-dark .subtitle           { color: #9cc9ff; }
 
 body.theme-dark .download-box,
@@ -463,7 +476,8 @@ body.theme-dark #theme-toggle button {
     body:not(.theme-light):not(.theme-dark) a          { color: #79c0ff; }
     body:not(.theme-light):not(.theme-dark) a:visited  { color: #c58cff; }
     body:not(.theme-light):not(.theme-dark) hr         { border-top: 1px solid #30363d; }
-    body:not(.theme-light):not(.theme-dark) .badge     { background: #1f6feb; color: white; }
+    body:not(.theme-light):not(.theme-dark) .badge,
+    body:not(.theme-light):not(.theme-dark) a.badge:visited { background: #1f6feb; color: white; }
     body:not(.theme-light):not(.theme-dark) .subtitle  { color: #9cc9ff; }
 
     body:not(.theme-light):not(.theme-dark) .download-box,
